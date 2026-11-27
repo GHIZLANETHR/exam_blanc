@@ -4,7 +4,7 @@ import org.ghizlane.activation.Sigmoid;
 import org.ghizlane.annotations.SecuredBy;
 import org.ghizlane.model.*;
 import org.springframework.stereotype.Service;
-
+import org.ghizlane.builder.NeuralNetworkBuilder;
 @Service
 public class NeuralNetworkService {
 
@@ -13,15 +13,11 @@ public class NeuralNetworkService {
     @SecuredBy(roles = {"ADMIN"})
     public void createNetwork() {
 
-        network = new NeuralNetwork();
-
-        network.addLayer(new InputLayer(3));
-
-        network.addLayer(
-                new HiddenLayer(5, new Sigmoid()));
-
-        network.addLayer(
-                new OutputLayer(2, new Sigmoid()));
+        network = new NeuralNetworkBuilder()
+                .inputLayer(3)
+                .hiddenLayer(5, new Sigmoid())
+                .outputLayer(2, new Sigmoid())
+                .build();
     }
 
     @SecuredBy(roles = {"ADMIN"})
