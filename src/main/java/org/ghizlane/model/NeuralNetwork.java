@@ -3,10 +3,13 @@ package org.ghizlane.model;
 import org.ghizlane.state.*;
 import java.util.ArrayList;
 import java.util.List;
+import org.ghizlane.observer.NetworkObserver;
 
 public class NeuralNetwork {
     private final List<Layer> layers = new ArrayList<>();
     private NetworkState state = new ConstructionState();
+    private final List<NetworkObserver> observers =
+            new ArrayList<>();
     public void addLayer(Layer layer) {
         if (!(state instanceof ConstructionState)) {
             throw new IllegalStateException(
@@ -18,7 +21,10 @@ public class NeuralNetwork {
         layers.add(layer);
     }
     public void setState(NetworkState state) {
+
         this.state = state;
+
+        notifyObservers();
     }
     public String getState() {
         return state.getName();
@@ -53,6 +59,22 @@ public class NeuralNetwork {
         }
 
         return output;
+    }
+    public void subscribe(NetworkObserver observer) {
+        observers.add(observer);
+    }
+
+    public void unsubscribe(NetworkObserver observer) {
+        observers.remove(observer);
+    }
+
+    private void notifyObservers() {
+
+        for (NetworkObserver observer :
+                List.copyOf(observers)) {
+
+            observer.update(state.getName());
+        }
     }
 
     public List<Layer> getLayers() {
