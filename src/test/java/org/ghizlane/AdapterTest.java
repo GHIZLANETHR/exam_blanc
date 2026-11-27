@@ -21,6 +21,6 @@ class AdapterTest {
 
         assertEquals(Math.tanh(2), result, 0.0001);
 
-        System.out.println("Adapter : " + result);
+        System.out.println("Adapter Test : " + result);
     }
 }
