@@ -1,4 +1,38 @@
 package org.ghizlane;
 
-public class LoggingTest {
+import org.ghizlane.service.NeuralNetworkService;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+@SpringBootTest
+@ExtendWith(OutputCaptureExtension.class)
+class LoggingTest {
+
+    @Autowired
+    private NeuralNetworkService service;
+
+    @Test
+    void testLogging(CapturedOutput output) {
+
+        service.createNetwork();
+
+        assertTrue(
+                output.getAll().contains(
+                        "Debut : createNetwork"));
+
+        assertTrue(
+                output.getAll().contains(
+                        "Fin : createNetwork"));
+
+        assertTrue(
+                output.getAll().contains("Duree :"));
+    }
 }
